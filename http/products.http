@@ -1,0 +1,119 @@
+@base_url=http://127.0.0.1:8000
+
+
+### ===== Casos válidos (ejecutar en orden) =====
+
+### Get Products (200)
+GET {{base_url}}/products
+Accept: application/json
+
+
+### Create Product (201)
+POST {{base_url}}/products
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "New Product",
+    "price": "19.99",
+    "stock": 100,
+    "description": "This is a new product."
+}
+
+### Get Product by ID (200)
+GET {{base_url}}/products/1
+Accept: application/json
+
+
+### Update Product by ID (200)
+PUT {{base_url}}/products/1
+Content-Type: application/json
+Accept: application/json
+
+{
+    "name": "Updated Product",
+    "price": "24.99",
+    "stock": 50,
+    "description": "This product was updated."
+}
+
+
+### Delete Product (204)
+DELETE {{base_url}}/products/1
+Accept: application/json
+
+
+### ===== Casos que deben fallar =====
+
+### Nombre vacío (422)
+POST {{base_url}}/products
+Content-Type: application/json
+
+{
+    "name": "   ",
+    "price": "19.99",
+    "stock": 100
+}
+
+### Precio en cero (422)
+POST {{base_url}}/products
+Content-Type: application/json
+
+{
+    "name": "New Product",
+    "price": "0",
+    "stock": 100
+}
+
+### Precio con 3 decimales (422)
+POST {{base_url}}/products
+Content-Type: application/json
+
+{
+    "name": "New Product",
+    "price": "19.999",
+    "stock": 100
+}
+
+### Stock negativo (422)
+POST {{base_url}}/products
+Content-Type: application/json
+
+{
+    "name": "New Product",
+    "price": "19.99",
+    "stock": -100
+}
+
+### Falta el precio (422)
+POST {{base_url}}/products
+Content-Type: application/json
+
+{
+    "name": "New Product",
+    "stock": 100
+}
+
+### Id que no es número (422)
+GET {{base_url}}/products/abc
+Accept: application/json
+
+
+### Ver producto que no existe (404)
+GET {{base_url}}/products/999
+Accept: application/json
+
+
+### Editar producto que no existe (404) — body válido para que llegue a buscar el id
+PUT {{base_url}}/products/999
+Content-Type: application/json
+
+{
+    "name": "New Product",
+    "price": "19.99",
+    "stock": 100
+}
+
+### Borrar producto que no existe (404)
+DELETE {{base_url}}/products/999
+Accept: application/json
